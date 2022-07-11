@@ -6,9 +6,8 @@ For this assignment, I created a Laravel application that allows the user to ena
 I went through the provided Notion page for security for inspiration and decided to implement Two-factor authentication since I personally use it myself a lot. It helped me understand the basic concept of implementing two factor authentication. Also, since the Black Hat Professionals focus on accessing information instead of damaging or destroying anything, two-factor authentication seemed the right choice because if a password is compromised, it is not enough for the hacker to gain access to any information without the second factor ([TechWeb, Boston University](https://www.bu.edu/tech/support/information-security/why-use-2fa/#:~:text=2FA%20is%20essential%20to%20web,a%20password%20alone%20is%20useless.))
 
 ## Implementation tool:
-To implement this, I used Laravel's frontend agnostic authentication backend implementation Fortify. This means that Fortify implements the backend features for authentication without influencing the front-end. To guide me, I used YouTube tutorials and Laravel's UI repository. 
+To implement this, I used Laravel's frontend agnostic authentication backend implementation Fortify. This means that Fortify implements the backend features for authentication without influencing the front-end. To guide me, I used tutorials on YouTube and Laravel's UI repository. 
 ### [Laravel UI](https://github.com/laravel/ui) 
-### [Laravel Fortify](https://youtube.com/playlist?list=PL1TrjkMQ8UbU2BrO6ubfXio3OG4t6Oqpz)
 ### [Laravel Documentation](https://laravel.com/docs/9.x/fortify)
 
 ### The installation steps were as follows:
@@ -35,3 +34,8 @@ The actions takes for these features are described under `App\Actions\Fortify`. 
 ### 
 For two-factor authentication specifically - Fortify creates the `AddTwoFactorColumnstoUserTables`
 ![image](https://user-images.githubusercontent.com/70516855/178317833-f5555067-4201-44ef-b72d-b16afbe76428.png)
+
+### 
+For this application, the home page is the route that holds the QR-code and recovery codes. The home page is accessible to only authenticated/verified user.
+![image](https://user-images.githubusercontent.com/70516855/178320197-e10ccdb6-8279-4dd1-a0e4-9c1bd21abd2d.png)
+
