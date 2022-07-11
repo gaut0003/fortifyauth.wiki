@@ -24,7 +24,9 @@ Fortify has in-built authentication routes that receive requests from the user-i
 ###
 You can see these routes by running `php artisan route:list` 
 ![image](https://user-images.githubusercontent.com/70516855/178314324-bb85c22f-92d1-4a8d-b99d-0d2f6c6d3cde.png)
-### The features provided by laravel fortify for authentication are under the `config\fortify.php` file. 
+
+### 
+The features provided by laravel fortify for authentication are under the `config\fortify.php` file. 
 ![image](https://user-images.githubusercontent.com/70516855/178316195-20447b48-55c6-49b6-985b-c86f219b101c.png)
 
 ### 
