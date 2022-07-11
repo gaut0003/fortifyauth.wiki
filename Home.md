@@ -39,3 +39,9 @@ For two-factor authentication specifically - Fortify creates the `AddTwoFactorCo
 For this application, the home page is the route that holds the QR-code and recovery codes. The home page is accessible to only authenticated/verified user.
 ![image](https://user-images.githubusercontent.com/70516855/178320197-e10ccdb6-8279-4dd1-a0e4-9c1bd21abd2d.png)
 
+### 
+To make sure that the 2FA is enabled/disabled by authenticated users, it is required to confirm your password before making changes to the 2FA settings.
+![image](https://user-images.githubusercontent.com/70516855/178320774-ac924d3e-9369-4cb9-b7a4-d7dcfc73b60a.png)
+### 
+One the user is verified and turned on 2FA, it can be seen in the database:
+![image](https://user-images.githubusercontent.com/70516855/178321165-7579dc40-2fb0-44bc-9729-894a0cf3749e.png)
