@@ -1,26 +1,26 @@
 # Security Assignment 4 - The Black Hat Professional.
-## For this assignment, I created a Laravel application that allows the user to enable/disable two-factor authentication. This authentication can be done through a QR-code that is generated when 2FA is enabled and scanned with an authenticator app - for eg, Google Authenticator. This creates one time passwords for the user to use for authenticated login. However, if the user does not have their cellphone with them to get the single-use code, they can use one of the single-use recovery codes generated along with the QR. These recovery code keep updated themselves after a single use.
+### For this assignment, I created a Laravel application that allows the user to enable/disable two-factor authentication. This authentication can be done through a QR-code that is generated when 2FA is enabled and scanned with an authenticator app - for eg, Google Authenticator. This creates one time passwords for the user to use for authenticated login. However, if the user does not have their cellphone with them to get the single-use code, they can use one of the single-use recovery codes generated along with the QR. These recovery code keep updated themselves after a single use.
 
-## To implement this, I used Laravel's frontend agnostic authentication backend implementation Fortify. This means that Fortify implements the backend features for authentication without influencing the front-end. To guide me, I used YouTube tutorials and Laravel's UI repository. 
+### To implement this, I used Laravel's frontend agnostic authentication backend implementation Fortify. This means that Fortify implements the backend features for authentication without influencing the front-end. To guide me, I used YouTube tutorials and Laravel's UI repository. 
 ### [Laravel UI](https://github.com/laravel/ui) 
 ### [Laravel Fortify](https://youtube.com/playlist?list=PL1TrjkMQ8UbU2BrO6ubfXio3OG4t6Oqpz)
 ### [Laravel Documentation](https://laravel.com/docs/9.x/fortify)
 
-## I went through the provided Notion page for security for inspiration and decided to implement Two-factor authentication since I personally use it myself a lot. It helped me understand the basic concept of implementing two factor authentication. Also, since the Black Hat Professionals focus on accessing information instead of damaging or destroying anything, two-factor authentication seemed the right choice because if a password is compromised, it is not enough for the hacker to gain access to any information without the second factor ([TechWeb, Boston University](https://www.bu.edu/tech/support/information-security/why-use-2fa/#:~:text=2FA%20is%20essential%20to%20web,a%20password%20alone%20is%20useless.))
+### I went through the provided Notion page for security for inspiration and decided to implement Two-factor authentication since I personally use it myself a lot. It helped me understand the basic concept of implementing two factor authentication. Also, since the Black Hat Professionals focus on accessing information instead of damaging or destroying anything, two-factor authentication seemed the right choice because if a password is compromised, it is not enough for the hacker to gain access to any information without the second factor ([TechWeb, Boston University](https://www.bu.edu/tech/support/information-security/why-use-2fa/#:~:text=2FA%20is%20essential%20to%20web,a%20password%20alone%20is%20useless.))
 
-## The installation steps were as follows:
+### The installation steps were as follows:
 ###
 1. Creating a Laravel app.
 2. Installing Fortify using Laravel's documentation.
 3. Implementing the front-end that requests fortify's authentication routes.
 
-## Since Fortify doesn't implement the front-end, I combined it with my own. To do that, I used Laravel's UI repository on Github.
+### Since Fortify doesn't implement the front-end, I combined it with my own. To do that, I used Laravel's UI repository on Github.
 Fortify has in-built authentication routes that receive requests from the user-interface the developer creates.
-## You can see these routes by running `php artisan route:list` 
+### You can see these routes by running `php artisan route:list` 
 ![image](https://user-images.githubusercontent.com/70516855/178314324-bb85c22f-92d1-4a8d-b99d-0d2f6c6d3cde.png)
-## The features provided by laravel fortify for authentication are under the `config\fortify.php` file. 
+### The features provided by laravel fortify for authentication are under the `config\fortify.php` file. 
 ![image](https://user-images.githubusercontent.com/70516855/178316195-20447b48-55c6-49b6-985b-c86f219b101c.png)
 
-##The actions takes for these features are described under `App\Actions\Fortify`. We use the `boot()` function under `App\Providers\FortifyServiceProvider` to load the views for the services provided.
-## For two-factor authentication specifically - Fortify creates the `AddTwoFactorColumnstoUserTables`
+### The actions takes for these features are described under `App\Actions\Fortify`. We use the `boot()` function under `App\Providers\FortifyServiceProvider` to load the views for the services provided.
+### For two-factor authentication specifically - Fortify creates the `AddTwoFactorColumnstoUserTables`
 ![image](https://user-images.githubusercontent.com/70516855/178317833-f5555067-4201-44ef-b72d-b16afbe76428.png)
